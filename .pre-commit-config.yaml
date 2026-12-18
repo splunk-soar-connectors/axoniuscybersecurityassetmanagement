@@ -76,7 +76,7 @@ repos:
         additional_dependencies: ["local-hooks"]
       - id: notice-file
         language: python
-        additional_dependencies: ["local-hooks"]
+        additional_dependencies: ["local-hooks", "pip-licenses<6"]
         args: ['.']
       - id: release-notes
         language: python

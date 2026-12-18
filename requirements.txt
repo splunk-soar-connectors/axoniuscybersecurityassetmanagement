@@ -1,1 +1,3 @@
 axonius_api_client==5.0.21
+cryptography==48.0.1
+pyopenssl==26.2.0
