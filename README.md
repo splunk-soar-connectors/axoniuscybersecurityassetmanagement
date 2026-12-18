@@ -1,7 +1,7 @@
 # Axonius Cybersecurity Asset Management
 
 Publisher: Axonius <br>
-Connector Version: 2.2.2 <br>
+Connector Version: 2.2.3 <br>
 Product Vendor: Axonius <br>
 Product Name: Axonius <br>
 Minimum Product Version: 5.5.0

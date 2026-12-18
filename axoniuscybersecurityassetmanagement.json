@@ -18,8 +18,8 @@
         }
     ],
     "license": "Copyright (c) Axonius, 2018-2026",
-    "app_version": "2.2.2",
-    "utctime_updated": "2026-07-21T05:44:49.865779Z",
+    "app_version": "2.2.3",
+    "utctime_updated": "2026-12-18T13:24:11.537290Z",
     "package_name": "phantom_axoniuscybersecurityassetmanagement",
     "main_module": "axoniuscybersecurityassetmanagement_connector.py",
     "min_phantom_version": "5.5.0",
