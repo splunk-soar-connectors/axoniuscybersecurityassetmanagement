@@ -206,7 +206,9 @@ class AxoniusConnector(BaseConnector):
         self.save_progress(progress)
 
         try:
-            assets: list[dict] = apiobj.get_by_saved_query(name=sq_name, max_rows=max_rows, field_null=True, field_null_value=[])
+            assets: list[dict] = apiobj.get_by_saved_query(
+                name=sq_name, max_rows=max_rows, field_null=True, field_null_value=[]
+            )
         except Exception as exc:
             err_message = self._get_error_message_from_exception(exc)
             status = f"Failed to fetch Saved Query: {err_message}"
@@ -432,7 +434,9 @@ class AxoniusConnector(BaseConnector):
         self.save_progress(progress)
 
         try:
-            assets: list[dict] = apiobj.get_by_saved_query(name=sq_name, max_rows=max_rows, field_null=True, field_null_value=[])
+            assets: list[dict] = apiobj.get_by_saved_query(
+                name=sq_name, max_rows=max_rows, field_null=True, field_null_value=[]
+            )
         except Exception as exc:
             err_message = self._get_error_message_from_exception(exc)
             status = f"Failed to fetch Saved Query: {err_message}"
@@ -648,7 +652,9 @@ if __name__ == "__main__":
     argparser.add_argument("input_test_json", help="Input Test JSON file")
     argparser.add_argument("-u", "--username", help="username", required=False)
     argparser.add_argument("-p", "--password", help="password", required=False)
-    argparser.add_argument("-v", "--verify", action="store_true", help="verify", required=False, default=False)
+    argparser.add_argument(
+        "-v", "--verify", action="store_true", help="verify", required=False, default=False
+    )
 
     args = argparser.parse_args()
     session_id = None
