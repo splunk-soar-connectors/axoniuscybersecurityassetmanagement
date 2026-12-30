@@ -940,7 +940,8 @@
             },
             {
                 "module": "cffi",
-                "input_file": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py39/cffi-2.0.0-cp39-cp39-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "click",
@@ -948,7 +949,8 @@
             },
             {
                 "module": "cryptography",
-                "input_file": "wheels/py39/cryptography-48.0.1-cp39-abi3-manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py39/cryptography-48.0.1-cp39-abi3-manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py39/cryptography-48.0.1-cp39-abi3-manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "dataclasses_json",
@@ -1032,7 +1034,8 @@
             },
             {
                 "module": "cffi",
-                "input_file": "wheels/py313/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py313/cffi-2.1.1-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py313/cffi-2.1.1-cp313-cp313-manylinux2014_aarch64.manylinux_2_17_aarch64.manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "click",
@@ -1040,7 +1043,8 @@
             },
             {
                 "module": "cryptography",
-                "input_file": "wheels/py3/cryptography-48.0.1-cp311-abi3-manylinux_2_28_x86_64.whl"
+                "input_file": "wheels/py3/cryptography-48.0.1-cp311-abi3-manylinux_2_28_x86_64.whl",
+                "input_file_aarch64": "wheels/py3/cryptography-48.0.1-cp311-abi3-manylinux_2_28_aarch64.whl"
             },
             {
                 "module": "dataclasses_json",
