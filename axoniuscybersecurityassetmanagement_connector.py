@@ -27,7 +27,7 @@ from axonius_api_client.tools import dt_parse, strip_left
 from phantom.action_result import ActionResult
 from phantom.base_connector import BaseConnector
 
-from axoniuscybersecurityassetmanagement_consts import *
+import axoniuscybersecurityassetmanagement_consts as consts
 
 
 def get_str_arg(param: dict, key: str, required: bool = False, default: str = "") -> str:
@@ -60,19 +60,19 @@ def get_int_arg(
     if param_val is not None:
         try:
             if not float(param_val).is_integer():
-                raise ValueError(VALID_INTEGER_MSG.format(key=key))
+                raise ValueError(consts.VALID_INTEGER_MSG.format(key=key))
             param_val = int(param_val)
         except Exception:
-            raise ValueError(VALID_INTEGER_MSG.format(key=key))
+            raise ValueError(consts.VALID_INTEGER_MSG.format(key=key))
         if param_val < 0:
-            raise ValueError(NON_NEGATIVE_INTEGER_MSG.format(key=key))
+            raise ValueError(consts.NON_NEGATIVE_INTEGER_MSG.format(key=key))
 
     return param_val
 
 
 def parse_kv(key: str, value: Any) -> Any:
     """Parse time stamp into required format."""
-    for word in FIELDS_TIME:
+    for word in consts.FIELDS_TIME:
         if word in key:
             try:
                 return dt_parse(value).isoformat()
@@ -98,7 +98,11 @@ def parse_key(key: str) -> str:
 
 def parse_asset(asset: dict) -> dict:
     """Initiate field format correction on assets."""
-    return {parse_key(key=k): parse_kv(key=k, value=v) for k, v in asset.items() if k not in SKIPS}
+    return {
+        parse_key(key=k): parse_kv(key=k, value=v)
+        for k, v in asset.items()
+        if k not in consts.SKIPS
+    }
 
 
 class AxoniusConnector(BaseConnector):
@@ -116,8 +120,8 @@ class AxoniusConnector(BaseConnector):
         :return: error message
         """
 
-        err_code = ERR_CODE_MSG
-        err_msg = ERR_MSG_UNAVAILABLE
+        err_code = consts.ERR_CODE_MSG
+        err_msg = consts.ERR_MSG_UNAVAILABLE
 
         try:
             if e.args:
@@ -125,7 +129,7 @@ class AxoniusConnector(BaseConnector):
                     err_code = e.args[0]
                     err_msg = e.args[1]
                 elif len(e.args) == 1:
-                    err_code = ERR_CODE_MSG
+                    err_code = consts.ERR_CODE_MSG
                     err_msg = e.args[0]
         except:
             pass
@@ -189,8 +193,10 @@ class AxoniusConnector(BaseConnector):
             return action_result.get_status()
 
         try:
-            sq_name: str = get_str_arg(key=SQ_NAME_KEY, param=param, required=True)
-            max_rows: int = get_int_arg(key=MAX_ROWS_KEY, param=param, default=MAX_ROWS)
+            sq_name: str = get_str_arg(key=consts.SQ_NAME_KEY, param=param, required=True)
+            max_rows: int = get_int_arg(
+                key=consts.MAX_ROWS_KEY, param=param, default=consts.MAX_ROWS
+            )
         except Exception as exc:
             err_message = self._get_error_message_from_exception(exc)
             status = f"Failed to parse parameters: {err_message}"
@@ -234,8 +240,10 @@ class AxoniusConnector(BaseConnector):
             return action_result.get_status()
 
         try:
-            hostname: str = get_str_arg(key=HOSTNAME_KEY, param=param, required=True)
-            max_rows: int = get_int_arg(key=MAX_ROWS_KEY, param=param, default=MAX_ROWS)
+            hostname: str = get_str_arg(key=consts.HOSTNAME_KEY, param=param, required=True)
+            max_rows: int = get_int_arg(
+                key=consts.MAX_ROWS_KEY, param=param, default=consts.MAX_ROWS
+            )
         except Exception as exc:
             err_message = self._get_error_message_from_exception(exc)
             status = f"Failed to parse parameters: {err_message}"
@@ -243,7 +251,7 @@ class AxoniusConnector(BaseConnector):
 
         additional_fields = []
         try:
-            additional_fields_str: str = get_str_arg(key=ADDITIONAL_FIELDS_KEY, param=param)
+            additional_fields_str: str = get_str_arg(key=consts.ADDITIONAL_FIELDS_KEY, param=param)
             if len(additional_fields_str) > 0:
                 additional_fields = [x.strip() for x in additional_fields_str.split(",")]
                 additional_fields = list(filter(None, additional_fields))
@@ -295,8 +303,10 @@ class AxoniusConnector(BaseConnector):
             return action_result.get_status()
 
         try:
-            ip: str = get_str_arg(key=IP_KEY, param=param, required=True)
-            max_rows: int = get_int_arg(key=MAX_ROWS_KEY, param=param, default=MAX_ROWS)
+            ip: str = get_str_arg(key=consts.IP_KEY, param=param, required=True)
+            max_rows: int = get_int_arg(
+                key=consts.MAX_ROWS_KEY, param=param, default=consts.MAX_ROWS
+            )
         except Exception as exc:
             err_message = self._get_error_message_from_exception(exc)
             status = f"Failed to parse parameters: {err_message}"
@@ -304,7 +314,7 @@ class AxoniusConnector(BaseConnector):
 
         additional_fields = []
         try:
-            additional_fields_str: str = get_str_arg(key=ADDITIONAL_FIELDS_KEY, param=param)
+            additional_fields_str: str = get_str_arg(key=consts.ADDITIONAL_FIELDS_KEY, param=param)
             if len(additional_fields_str) > 0:
                 additional_fields = [x.strip() for x in additional_fields_str.split(",")]
                 additional_fields = list(filter(None, additional_fields))
@@ -356,8 +366,10 @@ class AxoniusConnector(BaseConnector):
             return action_result.get_status()
 
         try:
-            mac: str = get_str_arg(key=MAC_KEY, param=param, required=True)
-            max_rows: int = get_int_arg(key=MAX_ROWS_KEY, param=param, default=MAX_ROWS)
+            mac: str = get_str_arg(key=consts.MAC_KEY, param=param, required=True)
+            max_rows: int = get_int_arg(
+                key=consts.MAX_ROWS_KEY, param=param, default=consts.MAX_ROWS
+            )
         except Exception as exc:
             err_message = self._get_error_message_from_exception(exc)
             status = f"Failed to parse parameters: {err_message}"
@@ -365,7 +377,7 @@ class AxoniusConnector(BaseConnector):
 
         additional_fields = []
         try:
-            additional_fields_str: str = get_str_arg(key=ADDITIONAL_FIELDS_KEY, param=param)
+            additional_fields_str: str = get_str_arg(key=consts.ADDITIONAL_FIELDS_KEY, param=param)
             if len(additional_fields_str) > 0:
                 additional_fields = [x.strip() for x in additional_fields_str.split(",")]
                 additional_fields = list(filter(None, additional_fields))
@@ -417,8 +429,10 @@ class AxoniusConnector(BaseConnector):
             return action_result.get_status()
 
         try:
-            sq_name: str = get_str_arg(key=SQ_NAME_KEY, param=param, required=True)
-            max_rows: int = get_int_arg(key=MAX_ROWS_KEY, param=param, default=MAX_ROWS)
+            sq_name: str = get_str_arg(key=consts.SQ_NAME_KEY, param=param, required=True)
+            max_rows: int = get_int_arg(
+                key=consts.MAX_ROWS_KEY, param=param, default=consts.MAX_ROWS
+            )
         except Exception as exc:
             err_message = self._get_error_message_from_exception(exc)
             status = f"Failed to parse parameters: {err_message}"
@@ -462,8 +476,10 @@ class AxoniusConnector(BaseConnector):
             return action_result.get_status()
 
         try:
-            mail: str = get_str_arg(key=MAIL_KEY, param=param, required=True)
-            max_rows: int = get_int_arg(key=MAX_ROWS_KEY, param=param, default=MAX_ROWS)
+            mail: str = get_str_arg(key=consts.MAIL_KEY, param=param, required=True)
+            max_rows: int = get_int_arg(
+                key=consts.MAX_ROWS_KEY, param=param, default=consts.MAX_ROWS
+            )
         except Exception as exc:
             err_message = self._get_error_message_from_exception(exc)
             status = f"Failed to parse parameters: {err_message}"
@@ -471,7 +487,7 @@ class AxoniusConnector(BaseConnector):
 
         additional_fields = []
         try:
-            additional_fields_str: str = get_str_arg(key=ADDITIONAL_FIELDS_KEY, param=param)
+            additional_fields_str: str = get_str_arg(key=consts.ADDITIONAL_FIELDS_KEY, param=param)
             if len(additional_fields_str) > 0:
                 additional_fields = [x.strip() for x in additional_fields_str.split(",")]
                 additional_fields = list(filter(None, additional_fields))
@@ -523,8 +539,10 @@ class AxoniusConnector(BaseConnector):
             return action_result.get_status()
 
         try:
-            username: str = get_str_arg(key=USERNAME_KEY, param=param, required=True)
-            max_rows: int = get_int_arg(key=MAX_ROWS_KEY, param=param, default=MAX_ROWS)
+            username: str = get_str_arg(key=consts.USERNAME_KEY, param=param, required=True)
+            max_rows: int = get_int_arg(
+                key=consts.MAX_ROWS_KEY, param=param, default=consts.MAX_ROWS
+            )
         except Exception as exc:
             err_message = self._get_error_message_from_exception(exc)
             status = f"Failed to parse parameters: {err_message}"
@@ -532,7 +550,7 @@ class AxoniusConnector(BaseConnector):
 
         additional_fields = []
         try:
-            additional_fields_str: str = get_str_arg(key=ADDITIONAL_FIELDS_KEY, param=param)
+            additional_fields_str: str = get_str_arg(key=consts.ADDITIONAL_FIELDS_KEY, param=param)
             if len(additional_fields_str) > 0:
                 additional_fields = [x.strip() for x in additional_fields_str.split(",")]
                 additional_fields = list(filter(None, additional_fields))
@@ -614,16 +632,16 @@ class AxoniusConnector(BaseConnector):
         if not isinstance(self._state, dict):
             self.debug_print("Resetting the state file with the default format")
             self._state = {"app_version": self.get_app_json().get("app_version")}
-            return self.set_status(phantom.APP_ERROR, STATE_FILE_CORRUPT_ERR)
+            return self.set_status(phantom.APP_ERROR, consts.STATE_FILE_CORRUPT_ERR)
 
-        self._url: str = config[URL_KEY]
+        self._url: str = config[consts.URL_KEY]
 
         self._client_args: dict = {}
-        self._client_args["key"] = config[API_KEY]
-        self._client_args["secret"] = config[API_SECRET]
-        self._client_args["url"] = config[URL_KEY]
-        self._client_args["certverify"] = config.get(VERIFY_SERVER_CERT_KEY, True)
-        self._client_args["proxy"] = config.get(PROXY_URL_KEY)
+        self._client_args["key"] = config[consts.API_KEY]
+        self._client_args["secret"] = config[consts.API_SECRET]
+        self._client_args["url"] = config[consts.URL_KEY]
+        self._client_args["certverify"] = config.get(consts.VERIFY_SERVER_CERT_KEY, True)
+        self._client_args["proxy"] = config.get(consts.PROXY_URL_KEY)
 
         env_vars: dict = config.get("_reserved_environment_variables", {})
 
