@@ -1,4 +1,4 @@
-# File: axoniuscybersecurityassetmanagement_consts.py
+# This source file is axoniuscybersecurityassetmanagement_consts.py.
 #
 # Copyright (c) Axonius, 2018-2026
 #

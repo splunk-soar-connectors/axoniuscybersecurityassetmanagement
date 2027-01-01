@@ -1,4 +1,4 @@
-# File: axoniuscybersecurityassetmanagement_connector.py
+# This source file is axoniuscybersecurityassetmanagement_connector.py.
 #
 # Copyright (c) Axonius, 2018-2026
 #
