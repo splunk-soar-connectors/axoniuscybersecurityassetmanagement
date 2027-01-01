@@ -131,7 +131,7 @@ class AxoniusConnector(BaseConnector):
                 elif len(e.args) == 1:
                     err_code = consts.ERR_CODE_MSG
                     err_msg = e.args[0]
-        except:
+        except BaseException:
             pass
 
         return f"Error Code: {err_code}. Error Message: {err_msg}"
